@@ -155,6 +155,11 @@ nav a {
     white-space: nowrap
 }
 
+nav a.nav-apps {
+    color: var(--accent);
+    gap: .3rem
+}
+
 nav a:hover {
     color: var(--ink);
     background: var(--surface2)
@@ -347,6 +352,7 @@ h3 {
 }
 
 .btn .github-mark,
+.btn .apps-mark,
 .btn .mail-mark,
 .btn .copy-mark,
 .btn .download-mark {
@@ -1148,4 +1154,49 @@ footer img {
     .tab {
         padding: .6rem 1.1rem
     }
+}
+/* Enlace al escaparate de apps (alperonoberto.github.io) */
+.apps-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface2);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color .2s ease
+}
+
+.apps-link:hover {
+    border-color: var(--accent)
+}
+
+.apps-link b {
+    display: block;
+    margin-bottom: .15rem
+}
+
+.apps-link span:first-child {
+    color: var(--muted);
+    font-size: .95rem
+}
+
+.apps-link b {
+    color: var(--ink)
+}
+
+.apps-arrow {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700
 }

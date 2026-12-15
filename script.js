@@ -183,11 +183,13 @@
     /* Terminal */
     var out = $("#out"), input = $("#cmd");
     var C = {
-        help: function () { return ["Comandos disponibles:", "  whoami   quién soy", "  exp      experiencia", "  skills   habilidades", "  edu      formación", "  nmap     escanear este portfolio", "  contact  cómo contactar", "  theme    cambiar tema", "  clear    limpiar pantalla"] },
+        help: function () { return ["Comandos disponibles:", "  whoami   quién soy", "  exp      experiencia", "  skills   habilidades", "  edu      formación", "  nmap     escanear este portfolio", "  contact  cómo contactar", "  apps     apps que he creado", "  theme    cambiar tema", "  clear    limpiar pantalla"] },
         whoami: function () { return ["Estudiante de Ingeniería Informática (UNED).", "Técnico de sistemas y redes, desarrollador Full Stack y perfil de ciberseguridad."] },
         exp: function () { return ["2026  Experiencia industrial (3 meses)", "2024–25  Técnico de Sistemas y Redes (12 meses)", "Prácticas  Desarrollador Full Stack (3 meses)"] },
         skills: function () { return cats.slice(1).map(function (c) { return c + ": " + S.filter(function (s) { return s[1] === c }).map(function (s) { return s[0] }).join(", ") }) },
         edu: function () { return ["Grado en Ingeniería Informática (UNED, en curso)", "Certificado de Profesionalidad en Ciberseguridad (+500 h)", "CFGS DAW · MTA HTML5 · Inglés B2 Cambridge"] },
+        apps: function () { return ["Escaparate de apps: https://alperonoberto.github.io", "Umbra (RPG roguelite), Pokédex, Gestor de PDFs y más.", "Escribe open apps para abrirlo."] },
+        "open apps": function () { window.open("https://alperonoberto.github.io", "_blank", "noopener"); return ["Abriendo el escaparate de apps..."] },
         contact: function () { return ["Email: " + EMAIL, "Garantía Juvenil · Demandante de empleo · Vehículo propio"] },
         theme: function () { setTheme(isDark() ? "light" : "dark"); return ["Tema cambiado a " + (isDark() ? "oscuro" : "claro") + "."] },
         nmap: function () { return ["Escaneando portfolio.local ...", "22/tcp   open  bash", "53/tcp   open  dns", "80/tcp   open  html5-css", "389/tcp  open  active-directory", "443/tcp  open  typescript-angular", "1433/tcp open  sql", "5000/tcp open  csharp-dotnet", "10050/tcp open zabbix-agent", "Escaneo completado: 8 servicios abiertos. Ninguna vulnerabilidad crítica."] }
@@ -201,7 +203,7 @@
         else print("comando no encontrado: " + c + ". Escribe help para ver la lista.", "dim");
     }
     $("#form").addEventListener("submit", function (e) { e.preventDefault(); exec(input.value); input.value = "" });
-    ["help", "whoami", "exp", "skills", "nmap", "theme", "clear"].forEach(function (c) {
+    ["help", "whoami", "exp", "skills", "apps", "nmap", "theme", "clear"].forEach(function (c) {
         var b = document.createElement("button"); b.type = "button"; b.textContent = c; b.addEventListener("click", function () { exec(c) }); $("#chips").appendChild(b)
     });
     print("Bienvenido. Escribe help o pulsa un comando.", "dim");
