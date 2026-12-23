@@ -113,15 +113,22 @@
         ["Python", "Desarrollo", "Automatización, parsing"], ["JavaScript", "Desarrollo", "Frontend y APIs"], ["TypeScript", "Desarrollo", "Angular"], ["C#/.NET", "Desarrollo", "MVC"], ["SQL", "Desarrollo", "Consultas y datos"], ["HTML5/CSS", "Desarrollo", "MTA HTML5"], ["Angular", "Desarrollo", "Prácticas"],
         ["Active Directory", "Sistemas", "Dominio y usuarios"], ["Windows Server 2022", "Sistemas", "Administración"], ["DHCP/DNS", "Sistemas", "Servicios de red"], ["VPN", "Sistemas", "Acceso remoto"], ["Bash", "Sistemas", "Scripting Linux"], ["Zabbix", "Sistemas", "Monitorización"],
         ["Pentesting", "Seguridad", "Laboratorios"], ["Enumeración", "Seguridad", "Superficie de exposición"], ["Wireshark", "Seguridad", "Análisis de tráfico"], ["FortiClient", "Seguridad", "Acceso seguro"], ["Linux/Windows", "Seguridad", "Entornos de prueba"]];
-    var colors = { Desarrollo: "var(--accent)", Sistemas: "var(--signal)", Seguridad: "var(--ok)" };
     var cats = ["Todo", "Desarrollo", "Sistemas", "Seguridad"], cur = "Todo";
     function renderSkills() {
-        $("#skills").innerHTML = "";
-        S.forEach(function (s) {
-            var d = document.createElement("div"); d.className = "sk"; d.style.setProperty("--c", colors[s[1]]);
-            d.hidden = cur !== "Todo" && s[1] !== cur;
-            var a = document.createElement("span"); a.textContent = s[0]; var b = document.createElement("small"); b.textContent = s[2];
-            d.append(a, b); $("#skills").appendChild(d)
+        var box = $("#skills");
+        box.innerHTML = "";
+        cats.slice(1).forEach(function (c) {
+            if (cur !== "Todo" && cur !== c) return;
+            var layer = document.createElement("div"); layer.className = "layer";
+            var title = document.createElement("h3"); title.textContent = c;
+            var list = document.createElement("ul");
+            S.filter(function (s) { return s[1] === c }).forEach(function (s) {
+                var li = document.createElement("li");
+                var name = document.createElement("span"); name.className = "sk-name"; name.textContent = s[0];
+                var note = document.createElement("span"); note.className = "sk-note"; note.textContent = s[2];
+                li.append(name, note); list.appendChild(li)
+            });
+            layer.append(title, list); box.appendChild(layer)
         });
         document.querySelectorAll(".tab").forEach(function (t) { t.setAttribute("aria-pressed", t.dataset.c === cur) });
     }
@@ -130,6 +137,24 @@
         b.addEventListener("click", function () { cur = c; renderSkills() }); $("#tabs").appendChild(b)
     });
     renderSkills();
+
+    /* Escaneo de la portada: aparece línea a línea una sola vez al cargar */
+    var scan = $("#scan");
+    if (scan) {
+        var scanLines = [].slice.call(scan.querySelectorAll(".ln")), scanState = $("#scanState");
+        var finalState = scanState.textContent;
+        function showScan() { scanLines.forEach(function (l) { l.classList.add("on") }); scanState.textContent = finalState }
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) showScan();
+        else {
+            var shown = 0;
+            scanState.textContent = "escaneando...";
+            (function next() {
+                if (shown >= scanLines.length) { scanState.textContent = finalState; return }
+                scanLines[shown++].classList.add("on");
+                setTimeout(next, shown === 1 ? 700 : shown <= 9 ? 240 : 450);
+            })();
+        }
+    }
 
     /* Contacto */
     $("#copy").addEventListener("click", function () {

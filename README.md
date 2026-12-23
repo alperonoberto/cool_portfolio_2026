@@ -34,9 +34,13 @@ Un portfolio responsive para presentar experiencia en sistemas y redes, desarrol
 ### Qué incluye
 
 - Temas claro y oscuro, con preferencia guardada.
-- Retrato con inclinación interactiva al pasar el ratón en escritorio.
-- Filtros para explorar habilidades por área.
-- Laboratorio interactivo con un minijuego y una terminal de comandos.
+- Portada con un escaneo en vivo (`nmap` simulado) que presenta las habilidades como servicios abiertos.
+- Credencial con foto, que se inclina al pasar el ratón en escritorio.
+- Laboratorio interactivo justo debajo de la portada, con un minijuego y una terminal de comandos.
+- Experiencia en unidades con una barra de duración sobre un año.
+- Habilidades por capas, con filtros por área.
+- Color con significado fijo: verde azulado para «activo» y orquídea para «alerta o acción».
+- Tipografías alojadas en el propio sitio (Anybody, Atkinson Hyperlegible Next y JetBrains Mono), sin peticiones a terceros.
 - Accesos de contacto y visualización del CV en una pestaña nueva.
 
 ## Tecnologías
