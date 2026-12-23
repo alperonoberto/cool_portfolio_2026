@@ -8,4 +8,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-a5ceb.web.app/sitemap.xml
+Sitemap: https://alperonoberto.dev/sitemap.xml
