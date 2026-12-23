@@ -2,7 +2,7 @@
   <h1>Alperonoberto.dev</h1>
   <p><strong>Portfolio personal</strong><br>Sistemas · redes · desarrollo · ciberseguridad</p>
   <p>
-    <a href="https://portfolio-a5ceb.web.app"><strong>VISITAR PORTFOLIO ↗</strong></a>
+    <a href="https://alperonoberto.dev"><strong>VISITAR PORTFOLIO ↗</strong></a>
   </p>
   <p><code>HTML</code> &nbsp; <code>CSS</code> &nbsp; <code>JavaScript</code> &nbsp; <code>Firebase Hosting</code></p>
 </div>
