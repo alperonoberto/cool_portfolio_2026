@@ -1355,6 +1355,24 @@ footer img {
     }
 }
 
+@media (max-width:640px) {
+    .bar {
+        gap: .6rem
+    }
+
+    .logo {
+        font-size: 1rem;
+        font-stretch: 110%
+    }
+}
+
+@media (max-width:400px) {
+    .logo {
+        font-size: .9rem;
+        font-stretch: 100%
+    }
+}
+
 @media (max-width:560px) {
     .analytics-consent {
         align-items: stretch;
