@@ -1,0 +1,11 @@
+# robots.txt de Alperonoberto.dev
+# Portfolio de una sola página: todo el contenido público puede rastrearse.
+# No se bloquean estilos, scripts ni fuentes para que los buscadores
+# puedan renderizar la página igual que un visitante.
+# 404.html no se bloquea a propósito: lleva noindex y, si estuviera
+# bloqueada aquí, los buscadores no llegarían a leerlo.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-a5ceb.web.app/sitemap.xml
